@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Guitar</title>
+<meta name="description" content="A seven-level course that takes a rhythm guitarist to confident lead playing: pentatonic boxes, licks in tab, backing tracks, ear training and a practice log.">
+<meta name="theme-color" content="#14110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lead Guitar">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  /* Layout: app bar with seven screens, one working column; tab and the fretboard carry the content. */
+  --bg: #f6f4f1; --surface: #ffffff; --sunk: #efece7; --ink: #1b1714; --muted: #655d55; --line: #e1dcd4;
+  --accent: #1d5f8f; --accent-ink: #ffffff; --accent-soft: #e3eef7; --good: #17804a; --good-soft: #e2f4ea; --warn: #b26a00; --bad: #c0343c;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #14110f; --surface: #1d1916; --sunk: #171412; --ink: #efeae4; --muted: #a79d92; --line: #332d28; --accent: #7cc0ea; --accent-ink: #10161b; --accent-soft: #1a2c3a; --good: #4cc98a; --good-soft: #15301f; --warn: #e2a13c; --bad: #f0747b; --fb: #2a2622; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #14110f; --surface: #1d1916; --sunk: #171412; --ink: #efeae4; --muted: #a79d92; --line: #332d28; --accent: #7cc0ea; --accent-ink: #10161b; --accent-soft: #1a2c3a; --good: #4cc98a; --good-soft: #15301f; --warn: #e2a13c; --bad: #f0747b; --fb: #2a2622; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--body); }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; font-weight: 700; margin-top: 30px; }
+h4 { font-size: 1.02rem; font-weight: 700; }
+p { margin: 10px 0; max-width: 68ch; }
+ul, ol { max-width: 68ch; padding-left: 22px; margin: 10px 0; }
+li { margin: 5px 0; }
+code { font-family: var(--mono); font-size: 0.9em; }
+p code, li code, td code { background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+button { font: inherit; color: inherit; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 0.95rem var(--body); padding: 9px 16px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.small { padding: 5px 11px; font-size: 0.86rem; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note { color: var(--muted); font-size: 0.95rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+
+/* App bar */
+header.bar { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+header.bar .wrap { display: flex; align-items: center; gap: 14px; }
+.brand { font: 700 1.05rem var(--display); white-space: nowrap; display: flex; align-items: center; gap: 9px; padding: 12px 0; }
+.brand i { display: flex; gap: 3px; align-items: stretch; height: 18px; padding: 0 4px; background: #26211e; border-radius: 4px; }
+.brand i b { background: #d8d2c6; border-radius: 1px; }
+nav.tabs { display: flex; gap: 2px; overflow-x: auto; flex: 1; min-width: 0; }
+nav.tabs a { flex: none; text-decoration: none; color: var(--muted); font: 600 0.92rem var(--body); padding: 14px 11px 12px; border-bottom: 3px solid transparent; white-space: nowrap; }
+nav.tabs a:hover { color: var(--ink); }
+nav.tabs a.on { color: var(--accent); border-bottom-color: var(--accent); }
+@media (max-width: 600px) { .brand span { display: none; } }
+
+.view { display: none; padding: 30px 0 70px; }
+.view.on { display: block; }
+
+/* Home */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px; align-items: center; }
+.hero .pic svg { width: 92px; height: auto; display: block; }
+@media (max-width: 600px) { .hero { grid-template-columns: 1fr; } .hero .pic { display: none; } }
+.kicker { font: 600 0.82rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin: 22px 0; }
+.tiles div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.tiles b { display: block; font: 600 1.45rem var(--mono); font-variant-numeric: tabular-nums; }
+.tiles span { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.ladder { display: grid; gap: 8px; margin: 14px 0; }
+.ladder a { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.ladder a:hover { border-color: var(--accent); }
+.ladder a.cur { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.ladder .num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 0.95rem var(--mono); background: var(--sunk); }
+.ladder a.done .num { background: var(--good); color: var(--surface); }
+.ladder b { font-family: var(--display); display: block; }
+.ladder small { color: var(--muted); font-size: 0.88rem; }
+.ladder .goal { font: 600 0.82rem var(--mono); color: var(--muted); text-align: right; max-width: 130px; }
+.meter { display: block; height: 6px; border-radius: 3px; background: var(--sunk); margin-top: 7px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--good); border-radius: 3px; }
+.plan3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 14px 0; }
+.plan3 .card b.t { font: 600 0.82rem var(--mono); color: var(--accent); display: block; }
+.plan3 .card p { margin: 4px 0 12px; font-size: 0.95rem; color: var(--muted); }
+.trend svg { width: 100%; height: auto; display: block; }
+
+/* Level screens */
+.lvnav { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 22px; padding-bottom: 4px; }
+.lvnav a { flex: none; text-decoration: none; color: var(--ink); font: 600 0.86rem var(--body); padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); white-space: nowrap; }
+.lvnav a.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.lvnav a.done:not(.on) { border-color: var(--good); color: var(--good); }
+.lv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 8px; }
+.lv .n { font: 600 0.85rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+.lv .goal { font: 600 0.9rem var(--mono); background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 999px; }
+.lv .dur { color: var(--muted); font-size: 0.92rem; }
+.pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 34px; }
+
+/* Notation, fingerboard and figures */
+svg.staff { display: block; height: auto; color: var(--ink); overflow: visible; }
+svg.staff .n.now { color: var(--accent); fill: var(--accent); }
+svg.fboard { display: block; max-width: 100%; height: auto; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+.figs figure, figure.fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 12px; text-align: center; }
+figure.fig { margin: 16px 0; }
+.figs svg, figure.fig svg { margin: 0 auto; }
+.figs figcaption, figure.fig figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
+.figs figcaption b, figure.fig figcaption b { display: block; color: var(--ink); font-family: var(--display); }
+figure.fig.left { text-align: left; }
+.parts svg { width: 290px; max-width: 100%; height: auto; display: block; margin: 0 auto; color: var(--ink); }
+
+.pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 10px; margin: 14px 0; }
+.piece { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: left; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 0; cursor: pointer; position: relative; }
+.piece:hover { border-color: var(--accent); }
+.piece-pic { display: block; margin: 2px 0 8px; height: 74px; overflow: hidden; }
+.piece-pic svg { height: 74px; width: auto; max-width: none !important; }
+.q-pic svg, .t-pic svg { max-width: none !important; }
+.piece h4 { padding-right: 18px; }
+.piece .meta { display: block; font: 600 0.76rem var(--mono); color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.04em; }
+.piece p { margin: 6px 0 0; font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
+.piece .play { font: 600 0.78rem var(--body); color: var(--accent); margin-top: 6px; display: block; }
+.dot { position: absolute; top: 12px; right: 12px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--line); }
+.dot.s1 { background: var(--warn); border-color: var(--warn); }
+.dot.s2 { background: var(--good); border-color: var(--good); }
+
+.vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; margin: 14px 0; }
+.vid { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.vid a { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--ink); padding: 12px 6px 12px 14px; }
+.vid a:hover b { color: var(--accent); }
+.vid .ic { flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--bad); display: grid; place-items: center; }
+.vid .ic::after { content: ""; border-left: 11px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+.vid.site .ic { background: var(--accent); }
+.vid.site .ic::after { border: 0; width: 11px; height: 11px; border-top: 2.5px solid var(--accent-ink); border-right: 2.5px solid var(--accent-ink); margin: 3px 3px 0 0; }
+.vid b { display: block; font-weight: 600; line-height: 1.25; font-size: 0.96rem; }
+.vid span { color: var(--muted); font-size: 0.82rem; display: block; margin-top: 2px; line-height: 1.35; }
+.vid label { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 12px; border-left: 1px solid var(--line); font-size: 0.7rem; color: var(--muted); cursor: pointer; }
+.vid input { width: 18px; height: 18px; accent-color: var(--good); }
+.vid.seen { background: var(--good-soft); }
+
+.drill, .gate, .tip { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 16px 0; }
+.drill { border-left: 4px solid var(--accent); }
+.gate { border-left: 4px solid var(--good); }
+.tip { border-left: 4px solid var(--warn); }
+.drill h4, .gate h4, .tip h4 { margin-bottom: 4px; }
+.gate label { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; cursor: pointer; }
+.gate input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--good); flex: none; }
+table.plain { width: 100%; border-collapse: collapse; }
+table.plain td, table.plain th { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.plain th { font: 600 0.8rem var(--body); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+table.plain td:first-child { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+
+/* Widgets */
+.w { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 16px 0; }
+.w > h4 { margin-bottom: 2px; }
+.w > p.note { margin-top: 2px; }
+.pl-staff { margin: 6px 0 4px; min-height: 80px; }
+.pl-staff svg + svg { margin-top: 2px; }
+.pl-line { font: 600 0.74rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; min-height: 1.2em; }
+.pl-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; align-items: center; margin-top: 8px; }
+.pl-board svg { width: 132px; }
+@media (max-width: 480px) { .pl-row { gap: 8px 12px; } .pl-board svg { width: 104px; } }
+.pl-name { font: 700 2.3rem/1 var(--display); }
+.pl-where { color: var(--muted); font-size: 0.95rem; min-height: 1.5em; margin: 4px 0 8px; }
+.bow { height: 10px; border-radius: 5px; background: var(--sunk); overflow: hidden; max-width: 300px; }
+.bow i { display: block; height: 100%; width: 100%; background: var(--accent); border-radius: 5px; transform: scaleX(0); transform-origin: left center; }
+.bowlab { font: 600 0.78rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 5px 0 12px; min-height: 1.2em; }
+.pad { display: block; width: 100%; padding: 22px 10px; border: 2px dashed var(--line); border-radius: 12px; background: var(--sunk); color: var(--ink); cursor: pointer; font: 600 clamp(2.4rem, 11vw, 4.2rem)/1 var(--mono); font-variant-numeric: tabular-nums; }
+.pad.small { font-size: clamp(1.8rem, 8vw, 2.6rem); padding: 16px 10px; }
+.pad.running { border-style: solid; border-color: var(--good); color: var(--good); }
+.pad small { display: block; font: 400 0.85rem var(--body); color: var(--muted); margin-top: 8px; }
+.chips { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; max-width: none; font: 0.88rem var(--mono); font-variant-numeric: tabular-nums; }
+.chips li { margin: 0; padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; }
+.chips li.best { border-color: var(--good); color: var(--good); }
+.chips li.empty { border: 0; color: var(--muted); font-family: var(--body); padding-left: 0; }
+.two { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; }
+@media (max-width: 560px) { .two { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+.beat { width: 22px; height: 22px; border-radius: 50%; background: var(--line); flex: none; }
+.beat.on { background: var(--accent); }
+.beat.one { background: var(--good); }
+input[type=range] { accent-color: var(--accent); width: 180px; max-width: 100%; }
+.quiz .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.quiz .opts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.quiz .opts button { padding: 11px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--sunk); cursor: pointer; font: 600 0.98rem var(--body); }
+.quiz .opts button:hover:not(:disabled) { border-color: var(--accent); }
+.quiz .opts button.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.quiz .opts button.wrong { border-color: var(--bad); color: var(--bad); }
+.q-pic { width: 170px; }
+.q-ear { font: 700 2.2rem var(--display); width: 170px; text-align: center; color: var(--accent); }
+.tstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0; text-align: center; }
+.tstats div { background: var(--sunk); border-radius: 8px; padding: 8px 4px; }
+.tstats b { display: block; font: 600 1.1rem var(--mono); font-variant-numeric: tabular-nums; }
+.tstats span { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.trainer .t-pic { width: 180px; }
+.trainer .reveal { font: 600 1rem/1.6 var(--body); min-height: 1.6em; }
+.rate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.rate button { padding: 10px 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--sunk); cursor: pointer; font: 600 0.95rem var(--body); }
+.rate button:nth-child(1):hover { border-color: var(--bad); color: var(--bad); }
+.rate button:nth-child(2):hover { border-color: var(--warn); color: var(--warn); }
+.rate button:nth-child(3):hover { border-color: var(--good); color: var(--good); }
+.stagebar { display: flex; gap: 4px; margin: 10px 0; }
+.stagebar i { flex: 1; height: 6px; border-radius: 3px; background: var(--sunk); }
+.stagebar i.did { background: var(--good); }
+.stagebar i.now { background: var(--accent); }
+.libgroup { margin-top: 26px; }
+.pg-board { cursor: pointer; touch-action: manipulation; }
+.pg-board svg { width: 170px; }
+
+/* Tuner */
+.tn { text-align: center; }
+.tn-note { font: 700 clamp(3rem, 14vw, 4.6rem)/1 var(--display); min-height: 1em; }
+.tn-note.ok { color: var(--good); }
+.tn-scale { position: relative; height: 34px; margin: 14px auto 4px; max-width: 420px; border-radius: 8px; background: linear-gradient(90deg, var(--sunk) 0 44%, var(--good-soft) 44% 56%, var(--sunk) 56% 100%); }
+.tn-scale::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--good); }
+.tn-needle { position: absolute; top: 4px; bottom: 4px; width: 6px; margin-left: -3px; left: 50%; border-radius: 3px; background: var(--ink); transition: left 0.12s linear; opacity: 0.25; }
+.tn-needle.live { opacity: 1; }
+.tn-ends { display: flex; justify-content: space-between; max-width: 420px; margin: 0 auto; font: 600 0.72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.tn-say { min-height: 1.6em; margin: 8px 0 12px; }
+
+/* Modal */
+#modal { position: fixed; inset: 0; z-index: 30; background: rgba(12, 9, 7, 0.62); display: none; align-items: flex-start; justify-content: center; padding: 5vh 14px; overflow-y: auto; }
+#modal.on { display: flex; }
+#modal .box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; width: 100%; max-width: 640px; position: relative; }
+#modal .x { position: absolute; top: 12px; right: 12px; }
+#modal.wide .box { max-width: 820px; }
+.frame { aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+.frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+footer { padding: 0 0 50px; color: var(--muted); font-size: 0.9rem; }
+
+/* Tab, fretboard dots, lick player, jam */
+svg.tab { display: block; max-width: 100%; height: auto; color: var(--ink); overflow: visible; }
+svg.tab .ev.now text.fn { fill: var(--accent); }
+svg.tab .ev.now rect { fill: var(--accent-soft); }
+.fb-wrap { overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+svg.fboard { color: var(--ink); }
+svg.fboard .dot circle { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5; }
+svg.fboard .dot text { fill: var(--surface); }
+svg.fboard .dot.root circle { fill: var(--accent); }
+svg.fboard .dot.root text { fill: var(--accent-ink); }
+svg.fboard .dot.extra circle { fill: var(--warn); }
+svg.fboard .dot.ghost circle { fill: var(--surface); stroke: var(--muted); stroke-opacity: .55; }
+svg.fboard .dot.ghost text { fill: var(--muted); }
+svg.fboard .dot.chord circle { fill: var(--good); }
+svg.fboard .dot.chord text { fill: var(--surface); }
+svg.fboard .dot.chordroot circle { fill: var(--good); stroke: var(--ink); stroke-width: 2.5; }
+svg.fboard .dot.chordroot text { fill: var(--surface); }
+svg.fboard .dot.now circle { fill: var(--accent); stroke: var(--accent); stroke-width: 4; stroke-opacity: .35; }
+svg.fboard .dot.now text { fill: var(--accent-ink); }
+svg.fboard .dot.hit circle { fill: var(--good); }
+svg.fboard .dot.miss circle { fill: var(--bad); }
+svg.fboard .dot.ask circle { fill: var(--accent); stroke: var(--accent); stroke-width: 5; stroke-opacity: .3; }
+svg.fboard .hit { cursor: pointer; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.86rem; color: var(--muted); margin: 8px 0 0; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; background: var(--ink); }
+.legend i.root { background: var(--accent); } .legend i.extra { background: var(--warn); } .legend i.chord { background: var(--good); }
+.ctl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 4px 0 12px; }
+.ctl label { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+select { font: 600 0.92rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 6px 11px; font: 600 0.86rem var(--body); cursor: pointer; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.lk-tab { margin: 8px 0 6px; overflow-x: auto; }
+.lk-tab svg + svg { margin-top: 6px; }
+.lk-tip { margin: 8px 0; color: var(--muted); font-size: 0.95rem; }
+.status3 { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.jam-now { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 6px 22px; align-items: end; margin: 10px 0 12px; }
+.jam-ch { font: 700 clamp(2.6rem, 10vw, 3.6rem)/1 var(--display); }
+.jam-next { font: 700 1.5rem/1 var(--display); color: var(--muted); }
+.jam-next small, .jam-ch small { display: block; font: 600 0.72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.jam-bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 10px 0; }
+.jam-bars div { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font: 600 0.9rem var(--mono); background: var(--sunk); position: relative; overflow: hidden; }
+.jam-bars div.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.jam-bars div i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--accent); }
+.coach { font: 700 1.1rem var(--display); padding: 8px 14px; border-radius: 10px; display: inline-block; min-width: 150px; text-align: center; }
+.coach.you { background: var(--good-soft); color: var(--good); }
+.coach.band { background: var(--sunk); color: var(--muted); }
+.beats { display: flex; gap: 6px; }
+.lickgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 14px 0; }
+.lickgrid .piece-pic svg { height: 74px; width: auto; }
+.lickgrid .piece-pic { height: 74px; overflow: hidden; color: var(--ink); }
+.big-q { font: 700 2.4rem/1.1 var(--display); color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true"><b style="width:1px"></b><b style="width:1.5px"></b><b style="width:2px"></b><b style="width:2.5px"></b><b style="width:3px"></b><b style="width:3.5px"></b></i><span>Lead Guitar</span></div>
+    <nav class="tabs" aria-label="Screens">
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#level-0" data-tab="level">Lessons</a>
+      <a href="#neck" data-tab="neck">Neck</a>
+      <a href="#licks" data-tab="licks">Licks</a>
+      <a href="#jam" data-tab="jam">Jam</a>
+      <a href="#train" data-tab="train">Train</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" data-view="home"><div id="home"></div></section>
+
+<!-- LEVEL 0 -->
+<section class="view" data-view="level-0">
+  <div class="lv"><span class="n">Level 0</span><span class="goal">Read tab, clean hands</span><span class="dur">One week</span></div>
+  <h1>From rhythm to lead</h1>
+  <p>You already have the hard part. Years of rhythm playing gave you time, chord shapes all over the neck, a strong fretting hand and an ear that knows where a song is going. Lead playing adds three things: a map of single notes, a handful of techniques that make one note sing, and a vocabulary of phrases you can reach for without thinking. This course builds those three, in that order.</p>
+
+  <h3>What carries over, and what is new</h3>
+  <div class="scroll"><table class="plain">
+    <tr><th>You have</th><th>Lead uses it for</th></tr>
+    <tr><td>Time</td><td>Phrasing. A simple lick in great time beats a fast one in loose time, every time.</td></tr>
+    <tr><td>Chord shapes</td><td>The five scale boxes in Level 3 each sit around a chord shape you already know.</td></tr>
+    <tr><td>Your ear</td><td>Hearing where a phrase should land, and learning solos off records. You will lean on this more than you expect.</td></tr>
+    <tr><td>Fingerpicking</td><td>Double stops and hybrid picking in Level 6. Many players spend years learning what your right hand already does.</td></tr>
+  </table></div>
+  <p><b>New:</b> single-note picking accuracy, bending in tune, vibrato, and muting the strings you are not playing. With any gain on the amp, an unmuted string turns into noise.</p>
+
+  <h3>Reading tab</h3>
+  <p>You do not need standard notation for lead guitar. Tab shows the six strings as six lines, high E on top (the way you look down at the neck, flipped), with a fret number on the string you play. The cello course will teach you to read notes; for guitar, tab plus your ear is all you need.</p>
+  <div class="scroll"><table class="plain">
+    <tr><td>5</td><td>Play the 5th fret on that string.</td></tr>
+    <tr><td>Stacked numbers</td><td>Play them together (a double stop or chord).</td></tr>
+    <tr><td>Arc with H</td><td>Hammer-on: pick the first note, then slam a finger down to sound the second.</td></tr>
+    <tr><td>Arc with P</td><td>Pull-off: pick the higher note, then flick that finger off to sound the lower one.</td></tr>
+    <tr><td>Slanted line</td><td>Slide to the next note without picking again.</td></tr>
+    <tr><td>Arrow, "full"</td><td>Bend the string up a whole step (two frets' worth). "½" is a half step. "↓" means let it back down.</td></tr>
+    <tr><td>Wavy line</td><td>Vibrato: shake the note.</td></tr>
+    <tr><td>1 &amp; 2 &amp;</td><td>Under the tab, the count for where each note falls in the bar.</td></tr>
+  </table></div>
+  <p>Press play on any tab in this course and the note lights up as it sounds, with its place on the fretboard beside it. Slow it down as far as you like.</p>
+
+  <h3>Hands</h3>
+  <ul>
+    <li><b>Pick grip.</b> Hold the pick between thumb and the side of the first finger with only a few millimetres showing. Less pick means more accuracy.</li>
+    <li><b>Alternate picking.</b> Down, up, down, up, strictly, even when you change strings. Rhythm players often strum single notes with all downstrokes; that caps your speed early.</li>
+    <li><b>Anchor lightly.</b> Rest the heel of your picking hand on the bridge or the strings you are not playing. It steadies the hand and mutes those strings at once.</li>
+    <li><b>Fingertips, one finger per fret.</b> In a box, each finger owns one fret. The hand stays still and the fingers do the moving.</li>
+    <li><b>Mute with both hands.</b> The underside of your fretting fingers touches the strings above the one you are playing; the picking hand covers the ones below.</li>
+  </ul>
+  <div data-w="lick" data-id="spider"></div>
+  <div data-w="lick" data-id="box1-run"></div>
+
+  <h3>Tone, quickly</h3>
+  <p>Neck pickup, tone knob around 7, a little more gain than you use for rhythm (enough that a held note sustains, not so much that it fizzes), and a touch of delay or reverb. Light strings (a set of 10s) make bending far easier. The lick player has a Drive switch so you can hear both.</p>
+  <div data-w="videos" data-level="0"></div>
+
+  <div class="gate">
+    <h4>Move on when</h4>
+    <label><input type="checkbox" id="c-0-1"><span>I can read a line of tab, including the bend, hammer, slide and vibrato marks.</span></label>
+    <label><input type="checkbox" id="c-0-2"><span>"One finger per fret" is clean and even at 70 with strict alternate picking.</span></label>
+    <label><input type="checkbox" id="c-0-3"><span>I can play box 1 up and down at 80 with no stray strings ringing.</span></label>
+  </div>
+</section>
+
+<!-- LEVEL 1 -->
+<section class="view" data-view="level-1">
+  <div class="lv"><span class="n">Level 1</span><span class="goal">Solo over a blues</span><span class="dur">Three to four weeks</span></div>
+  <h1>The first box</h1>
+  <p>Almost every rock, blues, country and worship solo you have ever played rhythm under was built mostly from five notes: the minor or major pentatonic scale. Start with the minor one, in A, at the 5th fret. It has no "wrong" notes over a blues or a minor song, so you can stop thinking about theory and start making music in the first week.</p>
+
+  <h3>A minor pentatonic, box 1</h3>
+  <p>Two notes on every string. First finger plays everything on the 5th fret; ring finger the 7th; pinky the 8th. The blue dots are A, the root: the note that sounds like home. Tap any dot to hear it.</p>
+  <div data-w="neck" data-key="A" data-scale="minpent" data-box="1" data-lock="1"></div>
+  <p>Notice where the roots fall: low E string 5th fret, D string 7th, high E 5th. Every lick you learn should end, sooner or later, on one of those.</p>
+
+  <h3>Make one note sing</h3>
+  <p><b>Bending.</b> Push the string toward the ceiling (on the top three strings) with your ring finger, with the first and second fingers behind it on the same string helping. Your thumb hooks over the top of the neck for leverage. Bend to a pitch, not a distance: play the target note two frets up first, then bend until you match it. Do this every day until it is automatic.</p>
+  <div data-w="lick" data-id="bend-check"></div>
+  <p><b>Vibrato.</b> A small, even, repeated bend and release, from the wrist like turning a doorknob, not from the finger. Slow and wide sounds like B.B. King; fast and narrow sounds nervous. Put vibrato on every note that lasts longer than a beat.</p>
+  <p><b>Hammer-ons and pull-offs</b> let you play two or three notes for one pick stroke. They make lines smoother and faster without extra picking work.</p>
+
+  <h3>The first licks</h3>
+  <p>A lick is a short phrase you own. Learn these by heart, slowly, then play them over the backing track. Mark each one as you get it.</p>
+  <div data-w="licks" data-level="1"></div>
+
+  <h3>Your first solo</h3>
+  <p>Open the A shuffle backing track. For one twelve-bar chorus, play one lick, then rest for as long as you played. Lick, rest, lick, rest. That is a real solo, and the rests are what make it one.</p>
+  <div data-w="jamlink" data-id="blues-a"></div>
+  <div data-w="quiz" data-kind="boxnote" data-title="Name the note in box 1"></div>
+  <div data-w="videos" data-level="1"></div>
+
+  <div class="gate">
+    <h4>Move on when</h4>
+    <label><input type="checkbox" id="c-1-1"><span>I can play box 1 from memory and point to all three roots.</span></label>
+    <label><input type="checkbox" id="c-1-2"><span>My whole-step bends on the G and B strings match the target pitch.</span></label>
+    <label><input type="checkbox" id="c-1-3"><span>I have vibrato on long notes without thinking about it.</span></label>
+    <label><input type="checkbox" id="c-1-4"><span>I can solo through a full chorus of the A shuffle with at least four licks and real rests.</span></label>
+  </div>
+</section>
+
+<!-- LEVEL 2 -->
+<section class="view" data-view="level-2">
+  <div class="lv"><span class="n">Level 2</span><span class="goal">Solo in a major key</span><span class="dur">Two to three weeks</span></div>
+  <h1>Major pentatonic</h1>
+  <p>Minor pentatonic over a happy song sounds tough at best and sour at worst. Most of what you play on Sunday is in a major key, so you need the major pentatonic, and you already know it. It is the same shape, moved.</p>
+
+  <h3>Three frets down</h3>
+  <p>Every major key has a relative minor that shares its notes: G major and E minor, C major and A minor, D major and B minor. So G major pentatonic is the E minor pentatonic shape. Find the major key's root on the low E string, slide down three frets, and play your minor box from there. The notes are the same; the root, the place that sounds like home, moves.</p>
+  <div data-w="neck" data-key="G" data-scale="majpent" data-box="2" data-lock="1"></div>
+  <p>This is G major pentatonic at the 2nd fret. The blue G under your second finger on the low E is home now. Play the same licks shape and they will sound like a different song, because they resolve to a different note.</p>
+
+  <h3>Which one, when</h3>
+  <div class="scroll"><table class="plain">
+    <tr><th>The song is</th><th>Play</th></tr>
+    <tr><td>Blues, blues-rock</td><td>Minor pentatonic from the key's root (A blues: A minor). Major pentatonic too, especially over the I chord.</td></tr>
+    <tr><td>Minor key</td><td>Minor pentatonic from the key's root.</td></tr>
+    <tr><td>Major key</td><td>Major pentatonic from the key's root. Same shape as the minor box three frets lower.</td></tr>
+  </table></div>
+  <p>The notes that make major pentatonic sound sweet are the 2, the 3 and the 6. Land on them and lean on them. Ending on the root is safe; ending on the 3rd or 6th sounds like country, gospel and worship.</p>
+  <div data-w="lick" data-id="g-run"></div>
+  <div data-w="licks" data-level="2"></div>
+  <div data-w="jamlink" data-id="worship-g"></div>
+  <div data-w="jamlink" data-id="country-g"></div>
+  <div class="tip"><h4>In your band</h4><p>Ask what key the song is in, find that root on the low E, drop three frets, and you are in. If the rhythm player is capoed, ignore the capo shapes and ask for the sounding key.</p></div>
+  <div data-w="videos" data-level="2"></div>
+  <div class="gate">
+    <h4>Move on when</h4>
+    <label><input type="checkbox" id="c-2-1"><span>Given any major key, I can find the right box within a few seconds.</span></label>
+    <label><input type="checkbox" id="c-2-2"><span>I can hear the difference between minor and major pentatonic over the same chord.</span></label>
+    <label><input type="checkbox" id="c-2-3"><span>I can solo over the worship ballad and land phrases on the 3rd or the 6th.</span></label>
+  </div>
+</section>
+
+<!-- LEVEL 3 -->
+<section class="view" data-view="level-3">
+  <div class="lv"><span class="n">Level 3</span><span class="goal">The whole neck</span><span class="dur">Six to eight weeks</span></div>
+  <h1>Five boxes, one neck</h1>
+  <p>Box 1 is one window onto a pattern that repeats across the whole neck. There are five boxes, and they join like tiles: the top of one is the bottom of the next. Learn them and you can play anywhere, in any key, without hunting.</p>
+
+  <h3>You already know them, as chords</h3>
+  <p>This is your shortcut. Each box hugs a chord shape you have played for years. Play the chord, and the box is the notes around it.</p>
+  <div class="scroll"><table class="plain">
+    <tr><th>Box</th><th>Sits around</th><th>In A minor</th></tr>
+    <tr><td>1</td><td>An E-shape minor barre (like Em, moved up)</td><td>5th fret</td></tr>
+    <tr><td>2</td><td>A D-shape minor</td><td>7th to 10th</td></tr>
+    <tr><td>3</td><td>A C-shape minor</td><td>9th to 13th</td></tr>
+    <tr><td>4</td><td>An A-shape minor barre (like Am, moved up)</td><td>12th to 15th</td></tr>
+    <tr><td>5</td><td>A G-shape minor</td><td>2nd to 5th, or 14th to 17th</td></tr>
+  </table></div>
+  <p>Use the explorer: choose a box, then "All" to see how they lock together. Watch the blue roots. They are the landmarks that tell you which box you are in.</p>
+  <div data-w="neck" data-key="A" data-scale="minpent" data-box="2"></div>
+
+  <h3>One box a week</h3>
+  <ol>
+    <li>Play the new box up and down at a slow, clean tempo.</li>
+    <li>Find the roots and say them out loud.</li>
+    <li>Move two box 1 licks into the new box: same idea, new fingering.</li>
+    <li>Jam on a backing track using only the old box and the new one, crossing between them.</li>
+  </ol>
+  <p>Connect boxes with slides: a slide on one string moves you to the next box without a gap. The best players do not think in boxes after a while; they see the roots and the notes around them. Boxes are scaffolding.</p>
+  <div data-w="licks" data-level="3"></div>
+
+  <h3>Any key</h3>
+  <p>The shapes never change; only their place on the neck. Find the key's root on the low E string. That fret is box 1 for minor; three frets below it is box 1 for major. Everything else follows.</p>
+  <div data-w="quiz" data-kind="boxfind" data-title="Where is the box?"></div>
+  <div data-w="videos" data-level="3"></div>
+  <div class="gate">
+    <h4>Move on when</h4>
+    <label><input type="checkbox" id="c-3-1"><span>I can play all five boxes of A minor pentatonic, up and down, from memory.</span></label>
+    <label><input type="checkbox" id="c-3-2"><span>I can play from the 3rd fret to the 17th in one improvised line, sliding between boxes.</span></label>
+    <label><input type="checkbox" id="c-3-3"><span>Given a key and a box number, I can find it on the neck in under five seconds.</span></label>
+  </div>
+</section>
+
+<!-- LEVEL 4 -->
+<section class="view" data-view="level-4">
+  <div class="lv"><span class="n">Level 4</span><span class="goal">Solos that say something</span><span class="dur">Four weeks, then for ever</span></div>
+  <h1>Phrasing and the blues</h1>
+  <p>Now you have the notes. This level is about what makes a solo sound like a voice instead of a scale: space, rhythm, repetition and a shape from start to finish. It is also where the blues gets its seasoning.</p>
+
+  <h3>The blue note and the major third</h3>
+  <p>Add one note to minor pentatonic, the flat 5, and you have the blues scale. Use it as a passing tone, not a destination. And over the I chord of a blues (A7), the major 3rd (C sharp) sounds great too. Sliding or hammering from the minor 3rd to the major 3rd is the sound of the blues itself.</p>
+  <div data-w="neck" data-key="A" data-scale="blues" data-box="1"></div>
+  <div data-w="licks" data-level="4"></div>
+
+  <h3>Five rules of phrasing</h3>
+  <ol>
+    <li><b>Rest.</b> Leave at least as much space as you fill. The rests are where the listener takes in what you said.</li>
+    <li><b>Sing it.</b> If you cannot sing a phrase, it probably is not one. Phrases about the length of a sung line, a breath long, sound natural.</li>
+    <li><b>Call and response.</b> A phrase that rises and ends up high asks; one that falls and ends on a root answers.</li>
+    <li><b>Repeat yourself.</b> Play an idea, play it again, then change the end. Repetition is how listeners know you meant it.</li>
+    <li><b>Start somewhere else.</b> Begin phrases on beat 2, or on an "and", instead of always on beat 1. Rhythm is more interesting than notes.</li>
+  </ol>
+  <h3>The shape of a solo</h3>
+  <p>Start low and simple, with long notes. Build through the middle: higher, a bit busier, more bends. Peak near the end with your highest, strongest idea. Then come down and hand it back to the band. Three choruses on a blues is enough to practise this arc.</p>
+  <p>The Jam screen has a <b>phrase coach</b>: it shows "You" for two bars and "Band" for two. Play only in your two bars. It feels strange for a week, then your solos start breathing.</p>
+  <div data-w="jamlink" data-id="blues-e-slow"></div>
+  <div data-w="videos" data-level="4"></div>
+  <div class="gate">
+    <h4>Move on when</h4>
+    <label><input type="checkbox" id="c-4-1"><span>I can play three choruses over a blues with a clear beginning, build and ending.</span></label>
+    <label><input type="checkbox" id="c-4-2"><span>I have used the phrase coach for a whole week of jams.</span></label>
+    <label><input type="checkbox" id="c-4-3"><span>I can move between minor and major 3rds over a blues and hear when each fits.</span></label>
+  </div>
+</section>
+
+<!-- LEVEL 5 -->
+<section class="view" data-view="level-5">
+  <div class="lv"><span class="n">Level 5</span><span class="goal">Follow the chords</span><span class="dur">Six weeks</span></div>
+  <h1>Playing the changes</h1>
+  <p>So far you have played one scale over a whole song. It works, but the best solos sound like they know when the chord changes. They do it by landing on the chord's own notes, its chord tones, at the moment it arrives.</p>
+
+  <h3>Chord tones</h3>
+  <p>Every chord is a root, a 3rd and a 5th (and maybe a 7th). The 3rd is the note that says major or minor, so it is the strongest note to land on when a chord changes. Over G it is B; over D, F sharp; over E minor, G; over C, E.</p>
+  <p>On the Jam screen, switch on <b>Chord tones</b>. The current chord's notes light up green inside your scale as the song moves. Aim for a green note on beat 1 of each new chord.</p>
+  <div data-w="lick" data-id="guide-tones"></div>
+  <p>Inside every box there is an arpeggio of every chord in the key. You know these too, as chord grips; play them as single notes.</p>
+  <div data-w="lick" data-id="g-arp"></div>
+
+  <h3>Pentatonic plus two</h3>
+  <p>The seven-note scales are not new shapes to memorise. They are your pentatonic boxes with two notes added, shown in amber in the explorer.</p>
+  <div class="scroll"><table class="plain">
+    <tr><th>Scale</th><th>Build it from</th><th>Use it over</th></tr>
+    <tr><td>Major</td><td>Major pentatonic + 4 and 7</td><td>Major-key songs, worship ballads</td></tr>
+    <tr><td>Mixolydian</td><td>Major pentatonic + 4 and ♭7</td><td>Dominant 7th chords, blues, southern rock, gospel</td></tr>
+    <tr><td>Dorian</td><td>Minor pentatonic + 2 and 6</td><td>Minor grooves, funk, Santana-style minor jams</td></tr>
+    <tr><td>Natural minor</td><td>Minor pentatonic + 2 and ♭6</td><td>Minor ballads, rock in a minor key</td></tr>
+  </table></div>
+  <div data-w="neck" data-key="G" data-scale="major" data-box="2"></div>
+  <div data-w="licks" data-level="5"></div>
+  <div data-w="quiz" data-kind="degree" data-title="Hear the degree"></div>
+  <div data-w="videos" data-level="5"></div>
+  <div class="gate">
+    <h4>Move on when</h4>
+    <label><input type="checkbox" id="c-5-1"><span>Over G-D-Em-C I can land on a chord tone on beat 1 of every change.</span></label>
+    <label><input type="checkbox" id="c-5-2"><span>I can play the arpeggio of each chord in a song inside one box.</span></label>
+    <label><input type="checkbox" id="c-5-3"><span>I can hear and name the 3, 5, 6 and ♭7 against a chord most of the time.</span></label>
+  </div>
+</section>
+
+<!-- LEVEL 6 -->
+<section class="view" data-view="level-6">
+  <div class="lv"><span class="n">Level 6</span><span class="goal">Play lead in a band</span><span class="dur">Ongoing</span></div>
+  <h1>Fills and the band</h1>
+  <p>Most lead guitar is not solos. It is fills: short answers between vocal lines, a melody under the bridge, a held note that lifts a chorus. In a worship band especially, the lead player's job is to make the song and the singer sound better.</p>
+
+  <h3>The vocal rule</h3>
+  <ul>
+    <li>When the singer sings, you lay out or hold something simple. When they breathe, you may answer.</li>
+    <li>Stay out of the singer's register. Play above or below it.</li>
+    <li>Share the space with the keys player: if they are busy up high, you go low, or wait.</li>
+    <li>Quote the melody. An intro or instrumental that echoes the tune of the song beats any lick.</li>
+  </ul>
+  <div data-w="lick" data-id="answer-singer"></div>
+
+  <h3>Double stops</h3>
+  <p>Two notes at once, a 6th or a 3rd apart, is the sound of soul, gospel and country fills. Your fingerpicking hand is a real head start: pick the pair with thumb and finger and the string between them stays quiet. Slide the pair from chord to chord.</p>
+  <div data-w="licks" data-level="6"></div>
+
+  <h3>The worship toolkit</h3>
+  <ul>
+    <li><b>Volume swells.</b> Pick with the volume knob or pedal off, then roll it up. The note blooms like a pad.</li>
+    <li><b>Dotted-eighth delay.</b> Set delay to a dotted eighth at the song's tempo and play plain eighths. The repeats fill in between. Try the lick above, which turns the delay on.</li>
+    <li><b>Long notes.</b> A single held 3rd or 5th, with vibrato, over a big chorus can carry more than a run.</li>
+  </ul>
+
+  <h3>Learn by ear</h3>
+  <p>You play by ear, so this is your fastest teacher. Pick a solo you love, short and melodic. Learn one phrase at a time: sing it, find the first note, then the rest. Then notice which box it lives in and what it lands on. Every solo you learn this way leaves licks in your hands that are yours from then on.</p>
+  <div data-w="quiz" data-kind="echo" data-title="Echo: hear it, play it back"></div>
+  <div data-w="videos" data-level="6"></div>
+  <div class="gate">
+    <h4>You are a lead player when</h4>
+    <label><input type="checkbox" id="c-6-1"><span>I have played fills through a whole song with the band without stepping on the vocal.</span></label>
+    <label><input type="checkbox" id="c-6-2"><span>I can play sixths and thirds through a I-IV-V in two keys.</span></label>
+    <label><input type="checkbox" id="c-6-3"><span>I have learned three solos by ear.</span></label>
+    <label><input type="checkbox" id="c-6-4"><span>I took a solo in public and enjoyed it.</span></label>
+  </div>
+</section>
+
+<!-- NECK -->
+<section class="view" data-view="neck">
+  <h1>The neck</h1>
+  <p>Any scale, any key, any box. High E is on top, as in tab. Blue dots are the root, amber dots are the notes a seven-note scale adds to the pentatonic. Tap a dot to hear it.</p>
+  <div data-w="neck" data-key="A" data-scale="minpent" data-box="1" data-full="1"></div>
+</section>
+
+<!-- LICKS -->
+<section class="view" data-view="licks">
+  <h1>Licks</h1>
+  <p>Every lick and exercise in the course. Tap one to play it with the tab and fretboard, loop it slowly, and mark how well you know it. The dot shows where it stands: amber is working on it, green is yours.</p>
+  <div id="licklib"></div>
+</section>
+
+<!-- JAM -->
+<section class="view" data-view="jam">
+  <h1>Jam</h1>
+  <p>A band that never gets tired of playing the same twelve bars. Pick a track, pick a scale, and solo. Your minutes count toward practice.</p>
+  <div id="jam"></div>
+</section>
+
+<!-- TRAIN -->
+<section class="view" data-view="train">
+  <h1>Train</h1>
+  <p>Short drills for the neck and the ear. Five minutes a day here does more than an hour once a week.</p>
+  <div data-w="quiz" data-kind="boxnote" data-title="Name the note"></div>
+  <div data-w="quiz" data-kind="boxfind" data-title="Where is the box?"></div>
+  <div data-w="quiz" data-kind="degree" data-title="Hear the degree"></div>
+  <div data-w="quiz" data-kind="echo" data-title="Echo: hear it, play it back"></div>
+</section>
+
+<!-- PRACTICE -->
+<section class="view" data-view="practice">
+  <h1>Practice</h1>
+  <div id="practice"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Video links are YouTube searches, so they find current lessons from their makers. Licks are original or common vocabulary written for this course. The echo trainer listens through your microphone only while it is switched on, and no sound is recorded or leaves this device. Progress is saved in this browser only.</div>
+</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Lick"><div class="box"><button type="button" class="btn small x" id="modal-x">Close</button><div id="modal-body"></div></div></div>
+
+<script src="guitar.js"></script>
+<script src="sound.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
